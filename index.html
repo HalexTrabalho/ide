@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Que é uma IDE? | Guia do Programador</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --background-light: #ecf0f1;
+            --text-color: #333;
+            --code-bg: #282c34;
+            --code-text: #abb2bf;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Seções de Conteúdo */
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--background-light);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        ul {
+            list-style-position: inside;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Destaque (Bloco de Citação 5:35 - 5:45) */
+        .highlight-box {
+            background-color: #fff8e1;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: "“";
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .highlight-box p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #555;
+            margin: 0;
+            z-index: 1;
+            position: relative;
+        }
+
+        .highlight-box span {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: normal;
+        }
+
+        /* Código Visual */
+        .code-snippet {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--success-color);
+        }
+
+        .keyword { color: #c678dd; }
+        .function { color: #61afef; }
+        .string { color: #98c379; }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .question-card {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #e8f4fd;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        /* Feedback Visual */
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+        }
+
+        .wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .btn-calculate {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 20px;
+        }
+
+        .btn-calculate:hover:not(:disabled) {
+            background-color: #2980b9;
+        }
+
+        .btn-calculate:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-calculate:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            section { padding: 1.5rem; }
+            .highlight-box p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>O Que é uma IDE?</h1>
+        <p>A ferramenta mais importante do engenheiro de software</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Conteúdo Teórico -->
+        <section>
+            <h2>O Conceito Básico</h2>
+            <p><strong>IDE</strong> significa <em>Integrated Development Environment</em> (Ambiente de Desenvolvimento Integrado). Se programar fosse construir um foguete espacial, você teria duas opções:</p>
+            <ul>
+                <li><strong>Opção A (Bloco de Notas):</strong> Usar um canivete suíço enferrujado e fita crepe.</li>
+                <li><strong>Opção B (IDE):</strong> Usar uma oficina da NASA com robôs, lasers e café expresso ilimitado.</li>
+            </ul>
+            <p>Programar não é apenas escrever texto. O ciclo envolve: <strong>Escrever + Testar + Corrigir + Organizar + Compilar</strong>. A IDE é o "Cockpit" que centraliza todas essas funções em um único lugar, evitando que você precise alternar entre editor, terminal e compilador constantemente.</p>
+        </section>
+
+        <section>
+            <h2>As 3 "Mágicas" da IDE</h2>
+            
+            <h3>1. Coloração de Sintaxe (Syntax Highlighting)</h3>
+            <p>O computador lê binário e não se importa com cores, mas o ser humano é visual. Sem cores, é fácil se perder. A IDE "pinta" o código para você:</p>
+            <div class="code-snippet">
+                <span class="keyword">function</span> <span class="function">calcularFoguete</span>() {<br>
+                &nbsp;&nbsp;<span class="keyword">let</span> combustivel = <span class="string">"Infinito"</span>;<br>
+                &nbsp;&nbsp;<span class="keyword">return</span> combustivel;<br>
+                }
+            </div>
+            <p>Se você erra um comando, ele muda de cor ou fica cinza/vermelho. É como um corretor ortográfico para a língua dos robôs, economizando 50% do tempo de "caça ao erro".</p>
+
+            <h3>2. Autocomplete (Intellisense)</h3>
+            <p>O programador não tem memória de elefante. A IDE lê a documentação da linguagem enquanto você dorme. Você digita o início de um comando e ela lista as opções. Programadores seniores não digitam o código todo; eles apertam <strong>TAB</strong>. Isso evita erros de digitação (typos) e aumenta drasticamente a velocidade.</p>
+
+            <h3>3. Debugger (O Depurador)</h3>
+            <p>Sem IDE, caçar bugs é adivinhação ("printar" mensagens na tela). Com o Debugger, você ganha o poder de <strong>parar o tempo</strong>. Você insere um <em>breakpoint</em> (ponto de parada) e o código congela naquela linha, permitindo inspecionar variáveis e o estado da aplicação passo a passo. Transforma o desespero em cirurgia de precisão.</p>
+        </section>
+
+        <!-- Destaque 5:35 - 5:45 -->
+        <div class="highlight-box">
+            <p>"A IDE ajuda a escrever, mas não ajuda a pensar. Ela completa o código, mas não cria a lógica. Ela acha o erro de sintaxe, mas não acha o erro de regra de negócio."</p>
+            <!--<span>— Minuto 5:35 aos 5:45</span>-->
+        </div>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>Existem IDEs "parrudas" como Visual Studio e IntelliJ (porta-aviões) e editores turbinados como VS Code (leves mas poderosos com plugins). No entanto, lembre-se: uma armadura do Homem de Ferro não serve de nada se quem está dentro é um hamster. A melhor IDE do mundo ainda é o seu cérebro. Estude algoritmos!</p>
+        </section>
+
+        <!-- Quiz Interativo -->
+        <section id="quiz-section" class="quiz-container">
+            <h2>Quiz: Teste seu Conhecimento</h2>
+            <p>Responda às 10 perguntas abaixo. As perguntas mudam a cada atualização da página.</p>
+            <form id="quiz-form">
+                <div id="questions-wrapper">
+                    <!-- Perguntas serão injetadas via JavaScript -->
+                </div>
+                <button type="button" id="btn-calc" class="btn-calculate" onclick="calcularNota()">Calcular Nota</button>
+                <div id="final-score" class="score-display"></div>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Engenharia de Software Moderna. Baseado no conteúdo do canal Programador Primata.</p>
+    </footer>
+
+    <script>
+        /**
+         * BANCO DE QUESTÕES (Total: 25 questões)
+         * O sistema irá selecionar aleatoriamente 10 destas questões a cada refresh.
+         */
+        const questionPool = [
+            {
+                q: "O que significa a sigla IDE?",
+                options: ["Interface de Design Estático", "Integrated Development Environment", "Internet Data Exchange", "Intelligent Debugging Engine"],
+                correct: 1,
+                explanation: "IDE significa Integrated Development Environment (Ambiente de Desenvolvimento Integrado)."
+            },
+            {
+                q: "Qual analogia é usada no vídeo para descrever o uso do Bloco de Notas para programar?",
+                options: ["Cozinhar sem fogão", "Usar um canivete suíço enferrujado", "Dirigir um carro sem rodas", "Construir uma casa sem tijolos"],
+                correct: 1,
+                explanation: "O vídeo compara usar o Bloco de Notas a usar um canivete suíço enferrujado e fita crepe."
+            },
+            {
+                q: "Qual é a função principal da 'Coloração de Sintaxe' (Syntax Highlighting)?",
+                options: ["Deixar o código bonito para clientes", "Ajudar o computador a ler o código", "Ajudar visualmente o programador a identificar estruturas", "Compilar o código mais rápido"],
+                correct: 2,
+                explanation: "O computador lê binário. A coloração serve para ajudar o ser humano (o 'macaco') a se localizar visualmente."
+            },
+            {
+                q: "O que o 'Autocomplete' ou 'Intellisense' ajuda a evitar principalmente?",
+                options: ["Erros de lógica", "Erros de digitação (typos)", "Erros de compilação", "Vírus no computador"],
+                correct: 1,
+                explanation: "O Autocomplete evita erros de digitação e poupa a memória do programador sobre nomes exatos de funções."
+            },
+            {
+                q: "O que é um 'Breakpoint' no contexto de uma IDE?",
+                options: ["Um erro fatal que fecha o programa", "Um ponto de parada que congela a execução para análise", "O momento de pausa para o café", "Um plugin de formatação"],
+                correct: 1,
+                explanation: "Breakpoint é uma ferramenta do Debugger que para a execução do código em uma linha específica."
+            },
+            {
+                q: "Complete a frase do vídeo: 'A IDE acha o erro de sintaxe, mas não acha o erro de...'",
+                options: ["Compilação", "Regra de negócio", "Design", "Hardware"],
+                correct: 1,
+                explanation: "A IDE não ajuda a pensar na lógica ou na regra de negócio, apenas na forma de escrever (sintaxe)."
+            },
+            {
+                q: "Qual editor é citado como um exemplo de 'editor de código turbinado'?",
+                options: ["Bloco de Notas", "Visual Studio (Enterprise)", "VS Code", "Eclipse"],
+                correct: 2,
+                explanation: "O VS Code é citado como um editor leve que, com plugins, vira uma IDE."
+            },
+            {
+                q: "Segundo o vídeo, programador sênior não digita código, ele...",
+                options: ["Copia e cola", "Manda o estagiário fazer", "Aperta TAB", "Usa o mouse"],
+                correct: 2,
+                explanation: "Graças ao Autocomplete, o sênior usa o TAB para completar o código rapidamente."
+            },
+            {
+                q: "Qual é a analogia usada para descrever o processo de programar sem IDE (usando ferramentas separadas)?",
+                options: ["Cozinhar correndo da cozinha para a sala a cada ingrediente", "Consertar um avião em pleno voo", "Pintar um quadro no escuro", "Escrever um livro sem caneta"],
+                correct: 0,
+                explanation: "A analogia ilustra a ineficiência de alternar entre editor, terminal e compilador separadamente."
+            },
+            {
+                q: "O que acontece se tirarem a IDE do 'macaco' viciado em Autocomplete?",
+                options: ["Ele programa melhor", "Ele esquece como se escreve 'Olá Mundo'", "Ele usa o bloco de notas feliz", "Ele cria sua própria IDE"],
+                correct: 1,
+                explanation: "O vídeo brinca que o programador vira um 'analfabeto funcional' que depende do corretor."
+            },
+            {
+                q: "Na selva corporativa, o que é equivalente a dinheiro?",
+                options: ["Código limpo", "Velocidade", "Café", "Bugs"],
+                correct: 1,
+                explanation: "O vídeo afirma: 'Velocidade é dinheiro. Então use o mordomo (IDE)'."
+            },
+            {
+                q: "Qual das opções abaixo é citada como uma IDE 'parruda' (porta-aviões)?",
+                options: ["Sublime Text", "Notepad++", "IntelliJ", "Atom"],
+                correct: 2,
+                explanation: "IntelliJ, Visual Studio e Eclipse são citados como IDEs pesadas e poderosas."
+            },
+            {
+                q: "A melhor IDE do mundo ainda é...",
+                options: ["O VS Code", "O seu cérebro", "O computador da NASA", "O Google"],
+                correct: 1,
+                explanation: "A ferramenta não substitui o pensamento. A melhor IDE é o cérebro."
+            },
+            {
+                q: "O que muitos programadores esquecem de estudar enquanto configuram temas na IDE?",
+                options: ["Atalhos de teclado", "Inglês", "Algoritmo", "Hardware"],
+                correct: 2,
+                explanation: "Muitos gastam tempo deixando a IDE bonita mas esquecem a base: algoritmos."
+            },
+            {
+                q: "Por que o vídeo sugere parar de usar o mouse?",
+                options: ["O mouse quebra fácil", "O mouse é caro", "Mouse é lento, teclado é rápido", "Programadores não usam mouse"],
+                correct: 2,
+                explanation: "Atalhos de teclado aumentam a produtividade."
+            },
+            {
+                q: "O Debugger permite que você veja o erro acontecendo...",
+                options: ["Em câmera lenta", "Antes dele acontecer", "No computador do cliente", "Em outra dimensão"],
+                correct: 0,
+                explanation: "Ao executar passo a passo, você vê o erro acontecendo 'em câmera lenta'."
+            },
+            {
+                q: "Usar 'prints' na tela para achar erros é descrito como técnica de...",
+                options: ["Hacker", "Engenheiro da NASA", "Homem das cavernas", "Mágico"],
+                correct: 2,
+                explanation: "É uma técnica rudimentar comparada ao uso de um Debugger."
+            },
+            {
+                q: "Uma armadura do Homem de Ferro não serve de nada se quem está dentro é...",
+                options: ["Um gênio", "Um hamster", "Um robô", "Um piloto"],
+                correct: 1,
+                explanation: "A ferramenta poderosa não compensa a falta de habilidade do operador."
+            },
+            {
+                q: "O Bloco de Notas do Windows é caracterizado no vídeo por...",
+                options: ["Ter fundo escuro e letras coloridas", "Fundo branco, letra preta, sem ajuda", "Ter autocomplete nativo", "Ser pesado"],
+                correct: 1,
+                explanation: "É o ambiente hostil: fundo branco, sem cores, sem ajuda."
+            },
+            {
+                q: "O que a IDE faz visualmente antes mesmo de você rodar o código?",
+                options: ["Corrige o erro sozinha", "Grita com você (mostra erro vermelho/cinza)", "Apaga o código errado", "Envia um e-mail"],
+                correct: 1,
+                explanation: "A análise estática da IDE avisa sobre erros de sintaxe em tempo real."
+            }
+        ];
+
+        // Função para embaralhar array (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Estado global das questões selecionadas
+        let selectedQuestions = [];
+
+        function initQuiz() {
+            // Embaralha o pool inteiro e pega as 10 primeiras
+            // Isso garante aleatoriedade e rotação de conteúdo a cada refresh
+            const shuffledPool = shuffleArray([...questionPool]);
+            selectedQuestions = shuffledPool.slice(0, 10);
+
+            const wrapper = document.getElementById('questions-wrapper');
+            wrapper.innerHTML = '';
+
+            selectedQuestions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `
+                    <div class="question-title">${index + 1}. ${q.q}</div>
+                    <div class="options-group">
+                        ${q.options.map((opt, optIndex) => `
+                            <label class="option-label" for="q${index}_opt${optIndex}">
+                                <input type="radio" name="question_${index}" id="q${index}_opt${optIndex}" value="${optIndex}">
+                                ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="explanation-${index}" class="explanation"></div>
+                `;
+                wrapper.appendChild(card);
+            });
+        }
+
+        function calcularNota() {
+            let score = 0;
+            const btn = document.getElementById('btn-calc');
+            
+            // Regra 2d: Desativar botão após clique
+            btn.disabled = true;
+            btn.innerText = "Nota Calculada";
+
+            selectedQuestions.forEach((q, index) => {
+                const radios = document.getElementsByName(`question_${index}`);
+                let userAnswer = -1;
+                let labelSelected = null;
+
+                // Verificar resposta do usuário
+                for (const radio of radios) {
+                    if (radio.checked) {
+                        userAnswer = parseInt(radio.value);
+                        labelSelected = radio.parentElement;
+                        break;
+                    }
+                }
+
+                const explanationDiv = document.getElementById(`explanation-${index}`);
+                explanationDiv.style.display = 'block';
+
+                // Lógica de correção visual
+                if (userAnswer === q.correct) {
+                    score++;
+                    if(labelSelected) labelSelected.classList.add('correct-answer');
+                    explanationDiv.innerHTML = `✅ <strong>Correto!</strong> ${q.explanation}`;
+                    explanationDiv.classList.add('correct-answer');
+                } else {
+                    if(labelSelected) labelSelected.classList.add('wrong-answer');
+                    // Destacar a correta
+                    const correctRadioId = `q${index}_opt${q.correct}`;
+                    const correctLabel = document.querySelector(`label[for='${correctRadioId}']`);
+                    if(correctLabel) correctLabel.classList.add('correct-answer');
+                    
+                    explanationDiv.innerHTML = `❌ <strong>Incorreto.</strong> A resposta certa era: <em>${q.options[q.correct]}</em>.<br>${q.explanation}`;
+                    explanationDiv.classList.add('wrong-answer');
+                }
+            });
+
+            // Exibir nota final
+            const finalScoreDiv = document.getElementById('final-score');
+            finalScoreDiv.innerText = `Sua Nota: ${score} / 10`;
+            finalScoreDiv.style.display = 'block';
+            
+            // Scroll suave até o resultado
+            finalScoreDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicializa o quiz ao carregar a página
+        window.onload = initQuiz;
+
+    </script>
+</body>
+</html>
